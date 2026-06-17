@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Rubik', sans-serif;
+
+  --color-popx-purple: #6c25ff;
+  --color-popx-purple-light: #cebafa;
+  --color-popx-grey: #cbcbcb;
+  --color-popx-bg: #f7f8f9;
+  --color-popx-dark: #1d2226;
+}
+
+* {
+  font-family: 'Rubik', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #f7f8f9;
+}
