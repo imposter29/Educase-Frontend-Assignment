@@ -7,8 +7,12 @@ function LoginPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [touched, setTouched] = useState(false)
 
-  const isValid = email.trim() !== '' && password.trim() !== ''
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const isEmailValid = emailRegex.test(email.trim())
+  const isValid = isEmailValid && password.trim() !== ''
+  const showEmailError = touched && email.trim() !== '' && !isEmailValid
 
   const handleLogin = () => {
     if (isValid) {
@@ -32,8 +36,14 @@ function LoginPage() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => setTouched(true)}
           placeholder="Enter email address"
         />
+        {showEmailError && (
+          <p className="-mt-2 mb-3 text-[13px] text-red-500">
+            Please enter a valid email address
+          </p>
+        )}
         <InputField
           name="password"
           label="Password"

@@ -13,16 +13,21 @@ function SignupPage() {
     company: '',
     isAgency: 'yes',
   })
+  const [emailTouched, setEmailTouched] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const isEmailValid = emailRegex.test(form.email.trim())
+  const showEmailError = emailTouched && form.email.trim() !== '' && !isEmailValid
+
   const isValid =
     form.fullName.trim() &&
     form.phone.trim() &&
-    form.email.trim() &&
+    isEmailValid &&
     form.password.trim()
 
   const handleSubmit = (e) => {
@@ -62,9 +67,15 @@ function SignupPage() {
           type="email"
           value={form.email}
           onChange={handleChange}
+          onBlur={() => setEmailTouched(true)}
           placeholder="Enter email address"
           required
         />
+        {showEmailError && (
+          <p className="-mt-3 mb-3 text-[13px] text-red-500">
+            Please enter a valid email address
+          </p>
+        )}
         <InputField
           name="password"
           label="Password"

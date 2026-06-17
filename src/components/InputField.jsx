@@ -3,6 +3,7 @@ function InputField({
   type = 'text',
   value,
   onChange,
+  onBlur,
   placeholder,
   required = false,
   name,
@@ -22,6 +23,7 @@ function InputField({
         type={type}
         value={value}
         onChange={onChange}
+        onBlur={onBlur}
         placeholder={placeholder}
         className="w-full rounded-md border border-popx-grey bg-white px-3 py-2.5 text-sm text-popx-dark placeholder:text-gray-400 focus:border-popx-purple focus:outline-none"
       />
