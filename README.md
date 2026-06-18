@@ -61,4 +61,4 @@ refresh and deep links.
 
 ## Live Demo
 
-> _Add your Vercel deployment URL here once deployed._
+**[https://educase-frontend-assignment-murex.vercel.app/](https://educase-frontend-assignment-murex.vercel.app/)**
